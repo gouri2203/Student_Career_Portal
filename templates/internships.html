@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import internship_card %}
+{% block title %}Internships{% endblock %}
+{% block content %}
+<h1>Browse internships</h1>
+<form method="get" class="filter-bar">
+  <input type="text" name="q" placeholder="Search role or company" value="{{ q }}">
+  <select name="skill">
+    <option value="">All skills</option>
+    {% for s in all_skills %}
+      <option value="{{ s }}" {{ 'selected' if s == skill }}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <input type="text" name="location" placeholder="Location" value="{{ location }}">
+  <button class="btn btn-primary" type="submit">Filter</button>
+  <a class="btn btn-outline" href="{{ url_for('internships') }}">Reset</a>
+</form>
+
+<p class="muted">{{ internships|length }} internship(s) found</p>
+{% if internships %}
+<div class="grid">
+  {% for item in internships %}{{ internship_card(item) }}{% endfor %}
+</div>
+{% else %}
+<div class="card center"><p>No internships match your search.</p></div>
+{% endif %}
+{% endblock %}

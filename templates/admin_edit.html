@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Edit Internship{% endblock %}
+{% block content %}
+<div class="form-card wide">
+  <h2>Edit internship</h2>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="two-col">
+      <label>Title <input type="text" name="title" required value="{{ request.form.get('title', item['title']) }}"></label>
+      <label>Company <input type="text" name="company" required value="{{ request.form.get('company', item['company']) }}"></label>
+      <label>Location <input type="text" name="location" value="{{ request.form.get('location', item['location']) }}"></label>
+      <label>Deadline <input type="date" name="deadline" required value="{{ request.form.get('deadline', item['deadline']) }}"></label>
+      <label>Stipend <input type="text" name="stipend" value="{{ request.form.get('stipend', item['stipend']) }}"></label>
+      <label>Duration <input type="text" name="duration" value="{{ request.form.get('duration', item['duration']) }}"></label>
+    </div>
+    <label>Skills (comma separated) <input type="text" name="skills" value="{{ request.form.get('skills', item['skills']) }}"></label>
+    <label>Description <textarea name="description" rows="5">{{ request.form.get('description', item['description']) }}</textarea></label>
+    <button class="btn btn-primary" type="submit">Save changes</button>
+    <a class="btn btn-outline" href="{{ url_for('admin') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

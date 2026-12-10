@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h2>Create your account</h2>
+  <form method="post" id="registerForm" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label>Full name
+      <input type="text" name="name" required value="{{ request.form.get('name', '') }}">
+    </label>
+    <label>Email
+      <input type="email" name="email" required value="{{ request.form.get('email', '') }}">
+    </label>
+    <label>College
+      <input type="text" name="college" value="{{ request.form.get('college', '') }}">
+    </label>
+    <label>Password
+      <input type="password" name="password" id="password" required minlength="8">
+      <small class="hint" id="pwHint">8+ characters with uppercase, lowercase and a number.</small>
+    </label>
+    <label>Confirm password
+      <input type="password" name="confirm" id="confirm" required>
+    </label>
+    <button class="btn btn-primary btn-block" type="submit">Register</button>
+  </form>
+  <p class="center muted">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}

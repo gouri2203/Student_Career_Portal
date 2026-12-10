@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<h1>My applications</h1>
+{% if applications %}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Internship</th><th>Company</th><th>Applied on</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for a in applications %}
+    <tr>
+      <td><a href="{{ url_for('internship_details', internship_id=a['internship_id']) }}">{{ a['title'] }}</a></td>
+      <td>{{ a['company'] }}<br><small class="muted">{{ a['location'] }}</small></td>
+      <td>{{ a['applied_at'][:10] }}</td>
+      <td>{{ status_badge(a['status']) }}</td>
+      <td>
+        {% if a['status'] == 'Applied' %}
+        <form method="post" action="{{ url_for('withdraw', app_id=a['id']) }}" class="inline"
+              data-confirm="Withdraw this application?">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-danger btn-sm" type="submit">Withdraw</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="card center">
+  <p>You haven't applied anywhere yet.</p>
+  <a class="btn btn-primary" href="{{ url_for('internships') }}">Find internships</a>
+</div>
+{% endif %}
+{% endblock %}

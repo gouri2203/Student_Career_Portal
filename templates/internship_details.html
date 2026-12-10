@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}{{ item['title'] }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('internships') }}">← Back to internships</a>
+<div class="detail">
+  <div class="detail-main card">
+    <h1>{{ item['title'] }}</h1>
+    <p class="company">{{ item['company'] }} · {{ item['location'] }}</p>
+    <div class="tags">{% for s in item['skills']|skill_list %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+    <h3>About this internship</h3>
+    <p>{{ item['description'] or 'No description provided.' }}</p>
+  </div>
+
+  <aside class="detail-side card">
+    <p><strong>Stipend:</strong> {{ item['stipend'] or 'Not specified' }}</p>
+    <p><strong>Duration:</strong> {{ item['duration'] or '-' }}</p>
+    <p><strong>Deadline:</strong> {{ item['deadline'] }}
+      {% if expired %}<span class="badge badge-rejected">Expired</span>{% endif %}</p>
+    <hr>
+    {% if expired %}
+      <p class="muted">Applications are closed.</p>
+    {% elif not current_user %}
+      <a class="btn btn-primary btn-block" href="{{ url_for('login', next=request.path) }}">Login to apply</a>
+    {% elif current_user['role'] == 'admin' %}
+      <p class="muted">Admins cannot apply.</p>
+    {% elif applied %}
+      <p>You applied on {{ applied['applied_at'][:10] }}</p>
+      <p>Status: {{ status_badge(applied['status']) }}</p>
+    {% else %}
+      <form method="post" action="{{ url_for('apply', internship_id=item['id']) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label>Cover letter (optional)
+          <textarea name="cover_letter" rows="5" maxlength="1500" placeholder="Why are you a good fit?"></textarea>
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Apply now</button>
+      </form>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

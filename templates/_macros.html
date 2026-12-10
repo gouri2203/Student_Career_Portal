@@ -1,0 +1,16 @@
+{% macro internship_card(item) %}
+<article class="card internship-card">
+  <h3><a href="{{ url_for('internship_details', internship_id=item['id']) }}">{{ item['title'] }}</a></h3>
+  <p class="company">{{ item['company'] }} · {{ item['location'] }}</p>
+  <div class="tags">
+    {% for s in item['skills']|skill_list %}<span class="tag">{{ s }}</span>{% endfor %}
+  </div>
+  <p class="meta">💰 {{ item['stipend'] or 'Not specified' }} &nbsp; ⏱ {{ item['duration'] or '-' }}</p>
+  <p class="meta">📅 Apply by {{ item['deadline'] }}</p>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('internship_details', internship_id=item['id']) }}">View details</a>
+</article>
+{% endmacro %}
+
+{% macro status_badge(status) %}
+<span class="badge badge-{{ status|status_class }}">{{ status }}</span>
+{% endmacro %}

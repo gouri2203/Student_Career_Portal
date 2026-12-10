@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import internship_card, status_badge %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Hello, {{ current_user['name'] }} 👋</h1>
+
+{% if not current_user['resume'] or not current_user['skills'] %}
+<div class="alert alert-warning">
+  Your profile is incomplete. <a href="{{ url_for('profile') }}">Add your skills and upload a resume</a> to start applying.
+</div>
+{% endif %}
+
+<div class="stats">
+  <div class="stat"><strong>{{ total }}</strong><span>Total applications</span></div>
+  {% for s in STATUSES %}
+  <div class="stat"><strong>{{ counts[s] }}</strong><span>{{ s }}</span></div>
+  {% endfor %}
+</div>
+
+<section>
+  <h2>Recent applications</h2>
+  {% if recent %}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Internship</th><th>Company</th><th>Applied on</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for a in recent %}
+      <tr>
+        <td><a href="{{ url_for('internship_details', internship_id=a['internship_id']) }}">{{ a['title'] }}</a></td>
+        <td>{{ a['company'] }}</td>
+        <td>{{ a['applied_at'][:10] }}</td>
+        <td>{{ status_badge(a['status']) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">No applications yet. <a href="{{ url_for('internships') }}">Browse internships</a>.</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Recommended for you</h2>
+  {% if recommended %}
+  <div class="grid">{% for item in recommended %}{{ internship_card(item) }}{% endfor %}</div>
+  {% else %}
+  <p class="muted">Add skills to your profile to get matching recommendations.</p>
+  {% endif %}
+</section>
+{% endblock %}

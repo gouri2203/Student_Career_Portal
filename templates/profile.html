@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="form-card wide">
+  <h2>My profile</h2>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="two-col">
+      <label>Full name
+        <input type="text" name="name" required value="{{ current_user['name'] }}">
+      </label>
+      <label>Email (cannot be changed)
+        <input type="email" value="{{ current_user['email'] }}" disabled>
+      </label>
+      <label>College
+        <input type="text" name="college" value="{{ current_user['college'] }}">
+      </label>
+      <label>Department
+        <input type="text" name="department" value="{{ current_user['department'] }}">
+      </label>
+    </div>
+    <label>Skills <small class="hint">comma separated, e.g. Python, SQL, HTML</small>
+      <input type="text" name="skills" value="{{ current_user['skills'] }}">
+    </label>
+    <label>Interests
+      <textarea name="interests" rows="3">{{ current_user['interests'] }}</textarea>
+    </label>
+    <label>Resume (PDF or DOCX, max 2 MB)
+      <input type="file" name="resume" accept=".pdf,.docx" id="resumeInput">
+    </label>
+    {% if current_user['resume'] %}
+      <p class="muted">Current resume: <a href="{{ url_for('download_resume', user_id=current_user['id']) }}">Download</a></p>
+    {% else %}
+      <p class="muted">No resume uploaded yet.</p>
+    {% endif %}
+    <button class="btn btn-primary" type="submit">Save profile</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import internship_card %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Find your next internship, all in one place</h1>
+  <p>Discover opportunities, build your profile, apply in a click and track every application.</p>
+  <form action="{{ url_for('internships') }}" method="get" class="hero-search">
+    <input type="text" name="q" placeholder="Search by role or company, e.g. Python">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+  {% if not current_user %}
+  <p class="hero-cta">
+    <a class="btn btn-primary" href="{{ url_for('register') }}">Create free account</a>
+    <a class="btn btn-outline" href="{{ url_for('login') }}">Login</a>
+  </p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Featured internships</h2>
+  {% if featured %}
+  <div class="grid">
+    {% for item in featured %}{{ internship_card(item) }}{% endfor %}
+  </div>
+  {% else %}
+    <p class="muted">No open internships right now. Check back soon!</p>
+  {% endif %}
+  <p class="center"><a href="{{ url_for('internships') }}">Browse all internships →</a></p>
+</section>
+
+<section class="steps">
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Register</h3><p>Create your student account in under a minute.</p></div>
+    <div class="card"><h3>2. Build profile</h3><p>Add skills, college details and upload your resume.</p></div>
+    <div class="card"><h3>3. Apply &amp; track</h3><p>Apply to internships and follow your status live.</p></div>
+  </div>
+</section>
+{% endblock %}
